@@ -1,0 +1,31 @@
+# Files that Git must not save.
+
+# Raw data and the database: large, and anyone can rebuild them
+/data/
+*.duckdb
+*.duckdb.wal
+
+# Personal notes and personal settings
+/notes/
+/private/
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Documents in the main folder stay private.
+# Only README.md and CLAUDE.md are public.
+/*.md
+!/README.md
+!/CLAUDE.md
+/*.pdf
+/*.docx
+/*.xlsx
+
+# Passwords and keys
+.env
+.env.*
+
+# Files made by the Mac, Excel and Python
+.DS_Store
+~$*
+__pycache__/
+.venv/

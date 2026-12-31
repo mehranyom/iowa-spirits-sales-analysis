@@ -1,5 +1,5 @@
 """
-Project settings: folders, download links and years.
+Project settings: folders, download links, years and expected line counts.
 
 Everything that could change lives here, so the rest of the code never repeats a
 hard-coded value. ("Hard-coded" means typed directly into the code in many places.)
@@ -7,7 +7,7 @@ hard-coded value. ("Hard-coded" means typed directly into the code in many place
 Example
 -------
 In January 2027, Iowa will probably open a new dataset for the new year. We then add
-one line to ``DATASETS``, and the download code works for 2027 without other changes.
+one line to ``DATASETS`` and one line to ``EXPECTED_LINES``. The other code stays the same.
 
 Names in CAPITAL LETTERS are constants: the code reads them but never changes them.
 """
@@ -23,6 +23,8 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_DIR / "data"        # not on GitHub, see .gitignore
 RAW_DIR = DATA_DIR / "raw"             # files exactly as Iowa publishes them
+DATABASE_FILE = DATA_DIR / "iowa_spirits.duckdb"    # the whole database is one file
+SQL_DIR = PROJECT_DIR / "sql"          # our SQL files
 
 # ---------------------------------------------------------------------------
 # Iowa's open data portal
@@ -37,6 +39,18 @@ DATASETS = {
     2024: 1261,
     2025: 1262,
     2026: 1263,
+}
+
+# How many lines each year must have. build_database.py compares them with our table.
+# When Iowa publishes a new month, 2026 grows: check the new number, then change it here.
+EXPECTED_LINES = {
+    2020: 2_614_365,
+    2021: 2_622_712,
+    2022: 2_564_565,
+    2023: 2_639_557,
+    2024: 2_590_975,
+    2025: 2_490_620,
+    2026: 2_243_625,                   # January to November
 }
 
 # {dataset} is a gap that the code fills in, for example with 1263.

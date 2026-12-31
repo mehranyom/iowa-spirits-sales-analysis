@@ -1,4 +1,5 @@
 # Python libraries for this project.
 # Install them with: python -m pip install -r requirements.txt
 requests==2.34.2    # downloads files
+duckdb==2.0.1       # the database
 pytest==9.2.0       # runs the tests
